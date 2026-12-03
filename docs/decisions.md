@@ -21,10 +21,10 @@ Este registo alimenta o relatório (LaTeX) e a apresentação (PowerPoint).
 | D14 | 2026-12-03 | Prazo: 1 a 2 semanas | Contexto de planeamento |
 | D15 | 2026-12-03 | Uma só app com 3 ecrãs (temporizador, contador, organizador), trocados por deslize horizontal, com indicador de 3 pontos e sem menu | Leis 2 (Organizar) e 4 (Aprender): os mesmos gestos nas três ferramentas |
 | D16 | 2026-12-03 | Organizador: tarefas representadas por círculos coloridos, sem nome | Coerente com D08 (sem texto); limite assumido como argumento da Lei 9 (Falha) |
-| D17 | 2026-12-03 | Desenvolvimento e alojamento no p5.js Web Editor (substitui o desenvolvimento local e o Firebase de D07) | Escolha do autor; evita qualquer dúvida sobre "serviços externos" |
+| D17 | 2026-12-03 | ~~Desenvolvimento e alojamento no p5.js Web Editor~~ (substitui o desenvolvimento local e o Firebase de D07) — **substituída por D50** | Escolha do autor; evita qualquer dúvida sobre "serviços externos" |
 | D18 | 2026-12-03 | O QR code leva só ao link no browser (sem PWA) | Mais simples; não acrescenta ficheiros fora do p5.js |
 | D19 | 2026-12-03 | No organizador, os 3 círculos que criam tarefas (pequeno/médio/grande, cada um com a sua cor) servem também de legenda da prioridade | Um elemento com duas funções e nada a mais no ecrã: Leis 1 (Reduzir) e 10 (O Único) |
-| D20 | 2026-12-03 | Código também num repositório público no GitHub (README e diagramas); a app e o QR usam o link do Web Editor | Portfólio de desenvolvedor |
+| D20 | 2026-12-03 | Código também num repositório público no GitHub (README e diagramas); ~~a app e o QR usam o link do Web Editor~~ — **ver D51** | Portfólio de desenvolvedor |
 | D21 | 2026-12-03 | Estado (contador, tarefas) guardado no localStorage do telemóvel | O organizador perderia as tarefas ao fechar a página; o localStorage não é base de dados nem serviço externo; serve a Lei 8 (Confiança) |
 | D22 | 2026-12-03 | Aplicar as 10 Leis da Simplicidade; no PowerPoint, 1 diapositivo por lei com captura de ecrã da app como justificação | Proposta do autor |
 | D23 | 2026-12-03 | Temporizador: arrastar na vertical define os minutos (1–60); tocar inicia ou pausa | Gesto único e consistente com a regra "arrastar = ajustar" (Lei 4) |
@@ -59,3 +59,11 @@ Este registo alimenta o relatório (LaTeX) e a apresentação (PowerPoint).
 | D47 | 2026-12-03 | Duração inicial do temporizador: 5 minutos | Valor neutro para a primeira utilização |
 | D48 | 2026-12-03 | Toques aceites assim que a transição entre ecrãs está quase terminada (< 8 px) | Ajuste após teste: o primeiro toque depois de deslizar era ignorado |
 | D49 | 2026-12-03 | Testes automáticos: 20 testes unitários (Node) e um teste de fumo no browser | Demonstra a vantagem da clean architecture e dá segurança na defesa |
+
+## Alteração de alojamento
+
+| # | Data | Decisão | Motivo |
+|---|------|---------|--------|
+| D50 | 2026-12-03 | Alojamento no GitHub Pages em vez do p5.js Web Editor. A app continua a ser feita em p5.js (biblioteca carregada pelo `index.html`) | O Web Editor não permitiu criar subpastas nem ficheiros dentro de pastas, e a clean architecture usa várias pastas. O requisito "exclusivamente em p5.js" refere-se à biblioteca, não ao editor |
+| D51 | 2026-12-03 | Código e app no mesmo repositório GitHub; o QR code leva ao endereço do GitHub Pages | Um só sítio para o portfólio e para a demonstração; o GitHub Pages serve ficheiros estáticos, sem base de dados nem serviços de dados (cumpre RNF06) |
+| D52 | 2026-12-03 | Publicação a partir do ramo `main`, pasta raiz, com um ficheiro `.nojekyll` | O site é o próprio `index.html` da raiz; o `.nojekyll` faz o GitHub servir os ficheiros tal como estão, sem processamento |

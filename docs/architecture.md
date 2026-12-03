@@ -84,7 +84,7 @@ flowchart TB
 | Adaptadores | `src/presentation/`, `src/infrastructure/` | Desenhar, interpretar gestos, guardar no `localStorage` | Só a apresentação |
 | Exterior | `sketch.js` | Funções `setup`/`draw`/eventos do p5.js; cria e liga todos os objetos | Sim |
 
-### Estrutura de ficheiros (p5.js Web Editor e GitHub)
+### Estrutura de ficheiros (repositório GitHub = site do GitHub Pages)
 
 ```
 simple-tools/
@@ -116,7 +116,7 @@ simple-tools/
 │           ├── TimerScreen.js
 │           ├── CounterScreen.js
 │           └── OrganizerScreen.js
-├── tests/                      # testes automáticos (não vão para o Web Editor)
+├── tests/                      # testes automáticos (não são usados pela app)
 │   ├── domain.test.js          # 14 testes do domínio, aplicação e infraestrutura
 │   ├── gestures.test.js        # 6 testes do reconhecedor de gestos
 │   └── browser/                # teste de fumo no Chromium com capturas
@@ -124,7 +124,7 @@ simple-tools/
 └── README.md
 ```
 
-**Escolha técnica:** os ficheiros são carregados com `<script>` normais, pela ordem das camadas (domínio → aplicação → infraestrutura → apresentação → `sketch.js`), em vez de módulos ES. É o que funciona sem configuração no p5.js Web Editor e mantém o modo global do p5.js (`setup`/`draw`), que é o que aparece na documentação oficial.
+**Escolha técnica:** os ficheiros são carregados com `<script>` normais, pela ordem das camadas (domínio → aplicação → infraestrutura → apresentação → `sketch.js`), em vez de módulos ES. Funciona sem passo de compilação no GitHub Pages, abre-se até com duplo clique no `index.html` (sem servidor local) e mantém o modo global do p5.js (`setup`/`draw`), que é o que aparece na documentação oficial.
 
 ## 3. Diagrama de classes
 
@@ -384,9 +384,10 @@ stateDiagram-v2
 
 ```mermaid
 flowchart LR
-    DEV["💻 Computador do autor"] -- "edita e testa" --> WE["p5.js Web Editor<br/>(sketch público)"]
-    DEV -- "git push" --> GH["GitHub<br/>(repositório público:<br/>código + docs)"]
-    WE -- "link de ecrã inteiro" --> QR["QR code<br/>(último diapositivo)"]
+    DEV["💻 Computador do autor<br/>(edita e testa abrindo o index.html)"] -- "git push" --> GH["GitHub<br/>(repositório público:<br/>código + docs)"]
+    GH -- "publicação automática<br/>(ramo main, pasta raiz)" --> GP["GitHub Pages<br/>https://utilizador.github.io/simple-tools/"]
+    P5["CDN jsDelivr<br/>(biblioteca p5.js 1.11.1)"] -. "carregada pelo index.html" .-> PH
+    GP -- "link" --> QR["QR code<br/>(último diapositivo)"]
     QR -- "câmara" --> PH["📱 Browser do telemóvel"]
     PH -- "guarda estado" --> LS[("localStorage<br/>(no próprio telemóvel)")]
 ```

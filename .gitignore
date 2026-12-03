@@ -1,0 +1,4 @@
+# Dependências e resultados de testes (não fazem parte da app)
+node_modules/
+tests/browser/out/
+.DS_Store

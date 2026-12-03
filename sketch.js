@@ -85,7 +85,7 @@ function applyLayout() {
 
 // ---------------------------------------------------------------------------
 // Eventos de entrada. No telemóvel o p5.js chama as funções touch*; no
-// computador (para testar no Web Editor) chama as funções mouse*.
+// computador (para testar sem telemóvel) chama as funções mouse*.
 // Devolver false impede o browser de fazer scroll, zoom ou seleção de texto.
 // ---------------------------------------------------------------------------
 

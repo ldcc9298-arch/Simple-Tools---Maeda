@@ -8,7 +8,7 @@ Três ferramentas do dia a dia (**temporizador**, **contador** e **organizador v
 
 ## Experimentar
 
-- **App (telemóvel):** _link do p5.js Web Editor — a preencher_
+- **App (telemóvel):** `https://UTILIZADOR.github.io/simple-tools/` _(substituir UTILIZADOR pelo nome de utilizador do GitHub)_
 - Funciona em Chrome (Android) e Safari (iOS), em orientação vertical.
 
 ## Como se usa
@@ -22,15 +22,28 @@ Os mesmos quatro gestos servem nas três ferramentas:
 | Deslizar ↔ | Mudar de ferramenta | Mudar de ferramenta | Mudar de ferramenta |
 | Pressão longa | Reiniciar | Repor a 0 | Limpar tudo |
 
-## Publicar no p5.js Web Editor
+## Testar no computador
 
-1. Entrar em [editor.p5js.org](https://editor.p5js.org) e criar um sketch novo com o nome **Simple Tools**.
-2. Substituir o conteúdo de `index.html`, `style.css` e `sketch.js` pelos deste repositório.
-3. No painel de ficheiros (seta `>` à esquerda), criar a pasta `src` e, dentro dela, as subpastas `domain`, `application`, `infrastructure` e `presentation` (com `effects` e `screens` dentro desta), e carregar os ficheiros `.js` para as pastas correspondentes (**Upload file**).
-4. Carregar em ▶ para testar no computador (o rato simula o dedo).
-5. **File → Share → Fullscreen**: este é o link para o telemóvel e para o QR code.
+Basta abrir o `index.html` com duplo clique (é preciso internet, porque a biblioteca p5.js vem da CDN). O rato simula o dedo: clicar = tocar, arrastar = arrastar, manter premido = pressão longa.
 
-As pastas `tests/` e `docs/` não são necessárias no Web Editor.
+## Publicar no GitHub Pages
+
+1. Criar um repositório **público** chamado `simple-tools` no GitHub.
+2. Enviar os ficheiros, de uma de duas formas:
+   - **Pelo site:** *Add file → Upload files* e arrastar o conteúdo da pasta do projeto (as subpastas são mantidas).
+   - **Pela linha de comandos:**
+     ```bash
+     git init
+     git add .
+     git commit -m "Simple Tools: primeira versão"
+     git branch -M main
+     git remote add origin https://github.com/UTILIZADOR/simple-tools.git
+     git push -u origin main
+     ```
+3. No repositório: *Settings → Pages → Build and deployment*. Em *Source* escolher **Deploy from a branch**, depois o ramo **main** e a pasta **/ (root)**, e carregar em **Save**.
+4. Em 1 a 2 minutos a app fica disponível em `https://UTILIZADOR.github.io/simple-tools/`. É este o endereço do QR code.
+
+Cada `git push` (ou novo upload) para o ramo `main` atualiza o site automaticamente.
 
 ## Testes
 

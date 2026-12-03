@@ -75,7 +75,7 @@ Não há autenticação, servidor nem outros atores.
 | ID | Categoria | Requisito | Origem |
 |---|---|---|---|
 | RNF01 | Tecnologia | Desenvolvida exclusivamente em p5.js, com a versão da biblioteca fixada no `index.html` | Proposta |
-| RNF02 | Plataforma | Corre no browser móvel (Chrome Android e Safari iOS) e no p5.js Web Editor | Proposta, D17 |
+| RNF02 | Plataforma | Corre no browser móvel (Chrome Android e Safari iOS) e no browser do computador (com rato) | Proposta, D50 |
 | RNF03 | Interação | Uso apenas por toque, sem sensores (acelerómetro, câmara, microfone) nem dispositivos adicionais | Proposta |
 | RNF04 | Layout | Responsivo e só em orientação vertical; dimensões calculadas em proporção ao ecrã, nunca em píxeis fixos | Proposta, D26 |
 | RNF05 | Interface | Nenhum texto na app: apenas números e formas | D08 |
@@ -84,7 +84,7 @@ Não há autenticação, servidor nem outros atores.
 | RNF08 | Acessibilidade | Contraste suficiente entre o número e o fundo (meta: 4,5:1); a prioridade é codificada por tamanho **e** cor, não só por cor | Boas práticas |
 | RNF09 | Desempenho | Animação fluida (meta: 60 fps num telemóvel recente) | Boas práticas |
 | RNF10 | Código | Clean architecture; identificadores em inglês; comentários em português de Portugal | D12 |
-| RNF11 | Publicação | Link público do Web Editor (modo de ecrã inteiro) acessível por QR code; código espelhado num repositório público no GitHub | D17, D18, D20 |
+| RNF11 | Publicação | App alojada no GitHub Pages (site estático, sem servidor próprio), acessível por QR code; código no mesmo repositório público | D18, D50, D51 |
 | RNF12 | Estilo | Fundo creme, uma cor de destaque por ecrã (coral, âmbar, azul-petróleo) | D28 |
 
 ## 5. Mapa de gestos (regra comum às 3 ferramentas)

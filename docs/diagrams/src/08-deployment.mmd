@@ -1,6 +1,7 @@
 flowchart LR
-    DEV["💻 Computador do autor"] -- "edita e testa" --> WE["p5.js Web Editor<br/>(sketch público)"]
-    DEV -- "git push" --> GH["GitHub<br/>(repositório público:<br/>código + docs)"]
-    WE -- "link de ecrã inteiro" --> QR["QR code<br/>(último diapositivo)"]
+    DEV["💻 Computador do autor<br/>(edita e testa abrindo o index.html)"] -- "git push" --> GH["GitHub<br/>(repositório público:<br/>código + docs)"]
+    GH -- "publicação automática<br/>(ramo main, pasta raiz)" --> GP["GitHub Pages<br/>https://utilizador.github.io/simple-tools/"]
+    P5["CDN jsDelivr<br/>(biblioteca p5.js 1.11.1)"] -. "carregada pelo index.html" .-> PH
+    GP -- "link" --> QR["QR code<br/>(último diapositivo)"]
     QR -- "câmara" --> PH["📱 Browser do telemóvel"]
     PH -- "guarda estado" --> LS[("localStorage<br/>(no próprio telemóvel)")]

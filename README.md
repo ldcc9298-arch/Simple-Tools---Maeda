@@ -8,7 +8,7 @@ Três ferramentas do dia a dia (**temporizador**, **contador** e **organizador v
 
 ## Experimentar
 
-- **App (telemóvel):** `https://UTILIZADOR.github.io/simple-tools/` _(substituir UTILIZADOR pelo nome de utilizador do GitHub)_
+- **App (telemóvel):** `https://ldcc9298-arch.github.io/Simple-Tools---Maeda/`
 - Funciona em Chrome (Android) e Safari (iOS), em orientação vertical.
 
 ## Como se usa

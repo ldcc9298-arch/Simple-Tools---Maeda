@@ -22,36 +22,6 @@ Os mesmos quatro gestos servem nas três ferramentas:
 | Deslizar ↔ | Mudar de ferramenta | Mudar de ferramenta | Mudar de ferramenta |
 | Pressão longa | Reiniciar | Repor a 0 | Limpar tudo |
 
-## Testar no computador
-
-Basta abrir o `index.html` com duplo clique (é preciso internet, porque a biblioteca p5.js vem da CDN). O rato simula o dedo: clicar = tocar, arrastar = arrastar, manter premido = pressão longa.
-
-## Publicar no GitHub Pages
-
-1. Criar um repositório **público** chamado `simple-tools` no GitHub.
-2. Enviar os ficheiros, de uma de duas formas:
-   - **Pelo site:** *Add file → Upload files* e arrastar o conteúdo da pasta do projeto (as subpastas são mantidas).
-   - **Pela linha de comandos:**
-     ```bash
-     git init
-     git add .
-     git commit -m "Simple Tools: primeira versão"
-     git branch -M main
-     git remote add origin https://github.com/UTILIZADOR/simple-tools.git
-     git push -u origin main
-     ```
-3. No repositório: *Settings → Pages → Build and deployment*. Em *Source* escolher **Deploy from a branch**, depois o ramo **main** e a pasta **/ (root)**, e carregar em **Save**.
-4. Em 1 a 2 minutos a app fica disponível em `https://UTILIZADOR.github.io/simple-tools/`. É este o endereço do QR code.
-
-Cada `git push` (ou novo upload) para o ramo `main` atualiza o site automaticamente.
-
-## Testes
-
-```bash
-node --test tests/*.test.js     # 20 testes unitários (domínio, persistência, gestos)
-node tests/browser/run.js       # teste de fumo no Chromium (requer Playwright)
-```
-
 ## Arquitetura
 
 Clean architecture em quatro camadas (domínio → aplicação → adaptadores → p5.js). O domínio não depende do p5.js nem do browser. O código está em inglês e os comentários em português de Portugal.

@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph FW["① Frameworks e drivers (camada exterior)"]
+        direction LR
+        ROOT["sketch.js<br/>composition root:<br/>cria e liga os objetos"]
+        P5["p5.js<br/>canvas · eventos de toque"]
+        LS["localStorage<br/>do browser"]
+    end
+    subgraph ADP["② Adaptadores"]
+        direction LR
+        PRES["presentation/<br/>Screens · GestureRecognizer<br/>ScreenNavigator · Theme · efeitos"]
+        INFRA["infrastructure/<br/>LocalStorageRepository"]
+    end
+    subgraph APPL["③ Aplicação"]
+        AS["application/<br/>AppState<br/>StateRepository (contrato)"]
+    end
+    subgraph DOM["④ Domínio (núcleo, sem p5.js nem browser)"]
+        D["domain/<br/>Timer · Counter · Task<br/>TaskBoard · Priority"]
+    end
+
+    FW == "depende de" ==> ADP
+    ADP == "depende de" ==> APPL
+    APPL == "depende de" ==> DOM
+    INFRA -. "implementa" .-> AS
+
+    classDef dom fill:#3D7A7A,color:#fff,stroke:#2B2B2B
+    classDef app fill:#F2CC8F,color:#2B2B2B,stroke:#2B2B2B
+    classDef adp fill:#E07A5F,color:#fff,stroke:#2B2B2B
+    classDef fw fill:#FFFFFF,color:#2B2B2B,stroke:#2B2B2B
+    class D dom
+    class AS app
+    class PRES,INFRA adp
+    class ROOT,P5,LS fw

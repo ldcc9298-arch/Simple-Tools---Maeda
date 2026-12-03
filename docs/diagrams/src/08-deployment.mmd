@@ -1,0 +1,6 @@
+flowchart LR
+    DEV["💻 Computador do autor"] -- "edita e testa" --> WE["p5.js Web Editor<br/>(sketch público)"]
+    DEV -- "git push" --> GH["GitHub<br/>(repositório público:<br/>código + docs)"]
+    WE -- "link de ecrã inteiro" --> QR["QR code<br/>(último diapositivo)"]
+    QR -- "câmara" --> PH["📱 Browser do telemóvel"]
+    PH -- "guarda estado" --> LS[("localStorage<br/>(no próprio telemóvel)")]

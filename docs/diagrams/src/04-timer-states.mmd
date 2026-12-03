@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Idle : arrastar ↕ / setMinutes(1–60)
+    Idle --> Running : tocar
+    Running --> Paused : tocar
+    Paused --> Running : tocar
+    Running --> Finished : tempo restante = 0
+    Finished --> Idle : tocar (dispensar aviso)
+    Running --> Idle : pressão longa (reiniciar)
+    Paused --> Idle : pressão longa (reiniciar)
+
+    Idle : Idle (repouso)
+    Idle : número "mm", área estática
+    Running : Running (a contar)
+    Running : "mm:ss", área desce
+    Paused : Paused (em pausa)
+    Paused : área estática, opacidade reduzida
+    Finished : Finished (terminou)
+    Finished : ecrã pulsa

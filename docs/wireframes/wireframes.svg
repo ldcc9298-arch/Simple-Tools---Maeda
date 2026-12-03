@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 960" width="1260" height="960" font-family="Helvetica, Arial, sans-serif">
+  <!-- Wireframes de baixa fidelidade — Simple Tools. O texto fora dos telemóveis é anotação, não faz parte da app. -->
+  <rect width="1260" height="960" fill="#FFFFFF"/>
+  <text x="630" y="44" text-anchor="middle" font-size="24" font-weight="bold" fill="#2B2B2B">Simple Tools — Wireframes (orientação vertical)</text>
+  <text x="630" y="70" text-anchor="middle" font-size="14" fill="#6B6B6B">Dentro dos ecrãs só há números e formas (D08). As anotações a cinzento explicam os gestos.</text>
+
+  <defs>
+    <clipPath id="s1"><rect x="60" y="110" width="320" height="640" rx="28"/></clipPath>
+    <clipPath id="s2"><rect x="470" y="110" width="320" height="640" rx="28"/></clipPath>
+    <clipPath id="s3"><rect x="880" y="110" width="320" height="640" rx="28"/></clipPath>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B6B6B"/>
+    </marker>
+  </defs>
+
+  <!-- ============ Ecrã 1: Temporizador ============ -->
+  <g>
+    <rect x="52" y="102" width="336" height="656" rx="34" fill="#2B2B2B"/>
+    <g clip-path="url(#s1)">
+      <rect x="60" y="110" width="320" height="640" fill="#F5F0E6"/>
+      <!-- área de tempo: 25 de 60 min → 41,7 % da altura -->
+      <rect x="60" y="483" width="320" height="267" fill="#3D7A7A" opacity="0.85"/>
+    </g>
+    <text x="220" y="420" text-anchor="middle" font-size="120" font-weight="300" fill="#2B2B2B">25</text>
+    <!-- indicador de página -->
+    <circle cx="204" cy="728" r="5" fill="#FFFFFF"/>
+    <circle cx="220" cy="728" r="4" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="236" cy="728" r="4" fill="#FFFFFF" opacity="0.5"/>
+    <!-- indicação de gesto (só wireframe) -->
+    <path d="M330,560 L330,470" stroke="#6B6B6B" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)" marker-start="url(#arr)" fill="none"/>
+    <text x="220" y="790" text-anchor="middle" font-size="20" font-weight="bold" fill="#2B2B2B">1 · Temporizador</text>
+    <text x="220" y="816" text-anchor="middle" font-size="14" fill="#6B6B6B">Arrastar ↕ define os minutos (1–60)</text>
+    <text x="220" y="836" text-anchor="middle" font-size="14" fill="#6B6B6B">Tocar inicia/pausa · a área desce com o tempo</text>
+    <text x="220" y="856" text-anchor="middle" font-size="14" fill="#6B6B6B">Pressão longa reinicia · no fim, o ecrã pulsa</text>
+  </g>
+
+  <!-- ============ Ecrã 2: Contador ============ -->
+  <g>
+    <rect x="462" y="102" width="336" height="656" rx="34" fill="#2B2B2B"/>
+    <g clip-path="url(#s2)">
+      <rect x="470" y="110" width="320" height="640" fill="#F5F0E6"/>
+    </g>
+    <text x="630" y="470" text-anchor="middle" font-size="150" font-weight="300" fill="#2B2B2B">12</text>
+    <!-- onda de toque (feedback) -->
+    <circle cx="700" cy="590" r="14" fill="#E07A5F" opacity="0.9"/>
+    <circle cx="700" cy="590" r="34" fill="none" stroke="#E07A5F" stroke-width="3" opacity="0.5"/>
+    <circle cx="700" cy="590" r="54" fill="none" stroke="#E07A5F" stroke-width="2" opacity="0.2"/>
+    <circle cx="614" cy="728" r="4" fill="#2B2B2B" opacity="0.3"/>
+    <circle cx="630" cy="728" r="5" fill="#2B2B2B"/>
+    <circle cx="646" cy="728" r="4" fill="#2B2B2B" opacity="0.3"/>
+    <text x="630" y="790" text-anchor="middle" font-size="20" font-weight="bold" fill="#2B2B2B">2 · Contador</text>
+    <text x="630" y="816" text-anchor="middle" font-size="14" fill="#6B6B6B">Tocar em qualquer ponto = +1 (onda coral)</text>
+    <text x="630" y="836" text-anchor="middle" font-size="14" fill="#6B6B6B">Arrastar ↕ = −1 (nunca abaixo de 0)</text>
+    <text x="630" y="856" text-anchor="middle" font-size="14" fill="#6B6B6B">Pressão longa = 0 (com anel de progresso)</text>
+  </g>
+
+  <!-- ============ Ecrã 3: Organizador ============ -->
+  <g>
+    <rect x="872" y="102" width="336" height="656" rx="34" fill="#2B2B2B"/>
+    <g clip-path="url(#s3)">
+      <rect x="880" y="110" width="320" height="640" fill="#F5F0E6"/>
+    </g>
+    <!-- tarefas -->
+    <circle cx="960" cy="220" r="38" fill="#E07A5F"/>
+    <circle cx="1100" cy="260" r="27" fill="#E9A23B"/>
+    <circle cx="1010" cy="350" r="18" fill="#3D7A7A"/>
+    <circle cx="1130" cy="400" r="38" fill="#E07A5F"/>
+    <circle cx="950" cy="450" r="27" fill="#E9A23B"/>
+    <circle cx="1060" cy="500" r="18" fill="#3D7A7A"/>
+    <!-- tarefa a ser concluída: partículas -->
+    <g fill="#3D7A7A">
+      <circle cx="1150" cy="530" r="4"/><circle cx="1166" cy="518" r="3"/><circle cx="1138" cy="512" r="3"/>
+      <circle cx="1172" cy="544" r="2.5"/><circle cx="1132" cy="548" r="2.5"/><circle cx="1154" cy="506" r="2"/>
+    </g>
+    <!-- separador discreto da zona de criação -->
+    <line x1="910" y1="610" x2="1170" y2="610" stroke="#2B2B2B" stroke-opacity="0.12" stroke-width="2"/>
+    <!-- botões = legenda (alta, média, baixa) -->
+    <circle cx="975" cy="660" r="26" fill="#E07A5F"/>
+    <circle cx="1040" cy="660" r="19" fill="#E9A23B"/>
+    <circle cx="1095" cy="660" r="13" fill="#3D7A7A"/>
+    <circle cx="1024" cy="728" r="4" fill="#2B2B2B" opacity="0.3"/>
+    <circle cx="1040" cy="728" r="4" fill="#2B2B2B" opacity="0.3"/>
+    <circle cx="1056" cy="728" r="5" fill="#2B2B2B"/>
+    <text x="1040" y="790" text-anchor="middle" font-size="20" font-weight="bold" fill="#2B2B2B">3 · Organizador</text>
+    <text x="1040" y="816" text-anchor="middle" font-size="14" fill="#6B6B6B">Botões (grande/médio/pequeno) criam tarefas</text>
+    <text x="1040" y="836" text-anchor="middle" font-size="14" fill="#6B6B6B">e são a legenda da prioridade (D19)</text>
+    <text x="1040" y="856" text-anchor="middle" font-size="14" fill="#6B6B6B">Tocar conclui · arrastar move · pressão longa no fundo limpa</text>
+  </g>
+
+  <!-- navegação entre ecrãs -->
+  <path d="M395,430 L455,430" stroke="#6B6B6B" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <path d="M805,430 L865,430" stroke="#6B6B6B" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <text x="425" y="418" text-anchor="middle" font-size="12" fill="#6B6B6B">deslizar</text>
+  <text x="835" y="418" text-anchor="middle" font-size="12" fill="#6B6B6B">deslizar</text>
+
+  <!-- legenda da paleta -->
+  <g font-size="13" fill="#2B2B2B">
+    <rect x="300" y="892" width="18" height="18" fill="#F5F0E6" stroke="#2B2B2B" stroke-opacity="0.3"/><text x="325" y="906">Fundo creme #F5F0E6</text>
+    <rect x="480" y="892" width="18" height="18" fill="#E07A5F"/><text x="505" y="906">Coral #E07A5F (alta)</text>
+    <rect x="650" y="892" width="18" height="18" fill="#E9A23B"/><text x="675" y="906">Âmbar #E9A23B (média)</text>
+    <rect x="830" y="892" width="18" height="18" fill="#3D7A7A"/><text x="855" y="906">Azul-petróleo #3D7A7A (baixa)</text>
+  </g>
+</svg>

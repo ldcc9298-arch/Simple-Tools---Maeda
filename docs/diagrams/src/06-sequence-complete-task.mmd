@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor U as Utilizador
+    participant P5 as p5.js (sketch.js)
+    participant GR as GestureRecognizer
+    participant NAV as ScreenNavigator
+    participant OS as OrganizerScreen
+    participant TB as TaskBoard
+    participant FX as ParticleBurst
+    participant REPO as LocalStorageRepository
+
+    U->>P5: toca num círculo
+    P5->>GR: pointerDown(x, y, t)
+    U->>P5: levanta o dedo (< 300 ms)
+    P5->>GR: pointerUp(x, y, t)
+    GR->>NAV: tap(x, y)
+    NAV->>OS: onTap(x, y)
+    OS->>OS: hitTest(x, y) → tarefa
+    OS->>TB: complete(id)
+    OS->>FX: spawn(x, y, cor)
+    OS-->>P5: onChange()
+    P5->>REPO: save(appState.toJSON())
+    loop cada frame (draw)
+        P5->>NAV: draw()
+        NAV->>OS: draw(layout)
+        OS->>FX: update() e draw()
+    end

@@ -1,0 +1,11 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Ultima : abrir app
+    Ultima : Última ferramenta usada
+    Ultima --> Temporizador
+    Ultima --> Contador
+    Ultima --> Organizador
+    Temporizador --> Contador : deslizar ←
+    Contador --> Temporizador : deslizar →
+    Contador --> Organizador : deslizar ←
+    Organizador --> Contador : deslizar →

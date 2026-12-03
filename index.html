@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Sem zoom: a app controla todos os gestos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F0E6" />
+    <title>Simple Tools</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+
+    <!-- p5.js com versão fixada, para o comportamento não mudar com atualizações (RNF01) -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+  </head>
+  <body>
+    <!-- Os scripts são carregados pela ordem das camadas: do núcleo para fora (D36). -->
+
+    <!-- Domínio -->
+    <script src="src/domain/Priority.js"></script>
+    <script src="src/domain/Timer.js"></script>
+    <script src="src/domain/Counter.js"></script>
+    <script src="src/domain/Task.js"></script>
+    <script src="src/domain/TaskBoard.js"></script>
+
+    <!-- Aplicação -->
+    <script src="src/application/AppState.js"></script>
+    <script src="src/application/StateRepository.js"></script>
+
+    <!-- Infraestrutura -->
+    <script src="src/infrastructure/LocalStorageRepository.js"></script>
+
+    <!-- Apresentação -->
+    <script src="src/presentation/Theme.js"></script>
+    <script src="src/presentation/Layout.js"></script>
+    <script src="src/presentation/GestureRecognizer.js"></script>
+    <script src="src/presentation/LongPressRing.js"></script>
+    <script src="src/presentation/PageIndicator.js"></script>
+    <script src="src/presentation/effects/ParticleBurst.js"></script>
+    <script src="src/presentation/screens/Screen.js"></script>
+    <script src="src/presentation/screens/TimerScreen.js"></script>
+    <script src="src/presentation/screens/CounterScreen.js"></script>
+    <script src="src/presentation/screens/OrganizerScreen.js"></script>
+    <script src="src/presentation/ScreenNavigator.js"></script>
+
+    <!-- Composition root (p5.js: setup, draw, eventos) -->
+    <script src="sketch.js"></script>
+  </body>
+</html>

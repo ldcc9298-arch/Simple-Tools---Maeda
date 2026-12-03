@@ -1,0 +1,144 @@
+classDiagram
+    direction TB
+
+    class Priority {
+        <<enumeration>>
+        HIGH
+        MEDIUM
+        LOW
+    }
+    class TimerState {
+        <<enumeration>>
+        IDLE
+        RUNNING
+        PAUSED
+        FINISHED
+    }
+    class Timer {
+        -durationMs : number
+        -remainingMs : number
+        -endAt : number
+        -state : TimerState
+        +setMinutes(minutes) boolean
+        +toggle(now)
+        +reset()
+        +update(now) boolean
+        +getRemainingMs(now) number
+        +toJSON() object
+        +fromJSON(data, now)$ Timer
+    }
+    class Counter {
+        -value : number
+        +increment()
+        +decrement() boolean
+        +reset()
+        +getValue() number
+    }
+    class Task {
+        +id : string
+        +priority : Priority
+        +x : number
+        +y : number
+        +moveTo(x, y)
+    }
+    class TaskBoard {
+        -tasks : Task[]
+        +MAX_TASKS = 12
+        +add(priority, x, y) Task
+        +complete(id) Task
+        +move(id, x, y) boolean
+        +bringToFront(id)
+        +clear() Task[]
+        +isFull() boolean
+    }
+    class AppState {
+        +timer : Timer
+        +counter : Counter
+        +board : TaskBoard
+        +currentScreen : number
+        +toJSON() object
+        +fromJSON(data, now)$ AppState
+    }
+    class StateRepository {
+        <<interface>>
+        +load() object
+        +save(data)
+    }
+    class LocalStorageRepository {
+        -key : string
+        +load() object
+        +save(data)
+    }
+    class Screen {
+        <<abstract>>
+        +update(deltaMs)
+        +draw()
+        +onTap(x, y)
+        +onDragStart(x, y, axis)
+        +onDrag(dx, dy, x, y)
+        +onDragEnd(dx, dy)
+        +onLongPress(x, y)
+        +capturesDragAt(x, y) boolean
+        +allowsLongPressAt(x, y) boolean
+        #notifyChange()
+    }
+    class TimerScreen
+    class CounterScreen
+    class OrganizerScreen
+    class ScreenNavigator {
+        -screens : Screen[]
+        -index : number
+        -offset : number
+        +handleTap(x, y)
+        +handleDragStart(x, y, axis)
+        +handleDrag(dx, dy, x, y)
+        +handleDragEnd(dx, dy)
+        +handleLongPress(x, y)
+        +update(deltaMs)
+        +draw()
+    }
+    class GestureRecognizer {
+        +pointerDown(x, y, t)
+        +pointerMove(x, y)
+        +pointerUp(x, y, t)
+        +update(t)
+        +getLongPressProgress(t) number
+    }
+    class Layout {
+        +unit : number
+        +taskToPixels(nx, ny)
+        +pixelsToTask(px, py)
+        +hitRadius(r)$ number
+    }
+    class PageIndicator {
+        +draw(...)$
+    }
+    class LongPressRing {
+        +draw(...)$
+    }
+    class ParticleBurst {
+        +spawn(x, y, color, radius)
+        +update(deltaMs)
+        +draw()
+    }
+    class Theme {
+        <<constants>>
+    }
+
+    Timer --> TimerState
+    Task --> Priority
+    TaskBoard "1" *-- "0..12" Task
+    AppState *-- Timer
+    AppState *-- Counter
+    AppState *-- TaskBoard
+    StateRepository <|.. LocalStorageRepository
+    Screen <|-- TimerScreen
+    Screen <|-- CounterScreen
+    Screen <|-- OrganizerScreen
+    Screen ..> Layout
+    TimerScreen --> Timer
+    CounterScreen --> Counter
+    OrganizerScreen --> TaskBoard
+    OrganizerScreen *-- ParticleBurst
+    ScreenNavigator o-- "3" Screen
+    GestureRecognizer ..> ScreenNavigator : callbacks (sketch.js)

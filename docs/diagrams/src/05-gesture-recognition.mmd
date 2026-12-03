@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Dedo pousa"]) --> B["Guardar posição e instante"]
+    B --> C{"Moveu mais de 10 px?"}
+    C -- "Não" --> D{"Passaram 700 ms?"}
+    D -- "Sim" --> LP["Pressão longa<br/>(anel completo)"]
+    D -- "Não, dedo levantou" --> E{"Duração < 300 ms?"}
+    E -- "Sim" --> TAP["Toque"]
+    E -- "Não" --> NONE["Ignorar"]
+    C -- "Sim" --> F{"Começou sobre uma tarefa?"}
+    F -- "Sim" --> MOVE["Mover tarefa"]
+    F -- "Não" --> G{"Eixo dominante"}
+    G -- "Vertical" --> DRAG["Arrastar ↕<br/>(ajustar / −1)"]
+    G -- "Horizontal" --> H{"Ao levantar: |dx| > 60 px?"}
+    H -- "Sim" --> SW["Deslizar → mudar de ferramenta"]
+    H -- "Não" --> BACK["Ecrã regressa à posição"]

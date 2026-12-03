@@ -1,0 +1,28 @@
+flowchart LR
+    U(["👤 Utilizador"])
+    subgraph APP["Simple Tools"]
+        UC0(["Mudar de ferramenta"])
+        subgraph T["Temporizador"]
+            UC1(["Definir duração"])
+            UC2(["Iniciar / pausar"])
+            UC3(["Dispensar aviso de fim"])
+            UC4(["Reiniciar"])
+        end
+        subgraph C["Contador"]
+            UC5(["Somar 1"])
+            UC6(["Subtrair 1"])
+            UC7(["Repor a zero"])
+        end
+        subgraph O["Organizador"]
+            UC8(["Criar tarefa com prioridade"])
+            UC9(["Concluir tarefa"])
+            UC10(["Mover tarefa"])
+            UC11(["Limpar todas as tarefas"])
+        end
+        UC12(["Guardar estado"])
+    end
+    U --- UC0
+    U --- UC1 & UC2 & UC3 & UC4
+    U --- UC5 & UC6 & UC7
+    U --- UC8 & UC9 & UC10 & UC11
+    UC0 & UC1 & UC2 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10 & UC11 -. "«include»" .-> UC12

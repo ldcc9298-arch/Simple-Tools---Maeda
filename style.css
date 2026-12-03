@@ -1,0 +1,24 @@
+/* Ecrã inteiro, sem margens nem barras de deslocamento. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f5f0e6;
+}
+
+/* Impede scroll, zoom, "puxar para atualizar" e seleção de texto: os gestos são da app. */
+body {
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  display: block;
+}
